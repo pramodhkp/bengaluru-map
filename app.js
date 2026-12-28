@@ -565,6 +565,9 @@ function closeDetail(){
  hideTip();
  shownAd=null;hideSheet();active=null;stack=[];closeDot();paintPins();
 }
+function buyerCheck(text){
+ return '<p class="small buyerCheck">'+esc(text)+' <a href="#info/guide-limits">Disclaimer</a></p>';
+}
 function sheet(label,body,prev=null){
  hideTip();
  const root=$('detail');
@@ -615,7 +618,7 @@ function openGroup(g,pan){
  const reg=g.kind==='reg';
  let content='<h1>'+esc(g.name)+'</h1><p class="subtitle">'+g.list.length+(reg?' registrations':' ads')+(g.unplaced?' without a reliable map position':g.overview?' in this area':g.mixed?' near this point':reg?' here':' at this approximate location')+'</p>';
  if(g.unplaced)content+='<p class="small" style="margin-top:9px">These ads have no reliable location. Search by area to narrow the list.</p>';
- else if(!reg)content+='<p class="small" style="margin-top:8px">Prices are asking amounts. Different ads may describe the same property.</p>';
+ if(!reg)content+=buyerCheck('Prices reflect asking amounts. Multiple ads can describe the same home or plot.');
  if(!reg&&!g.unplaced&&g.points)content+='<p class="areaNote">'+icon('location')+esc(g.points.length>1?g.points.length+' mapped locations · approximate coverage':'One approximate location')+'</p>';
  if(!reg&&!g.unplaced&&!g.saved&&g.points?.length)content+='<button id="lockArea" class="saveBoundary">'+icon('draw')+'Save area to compare</button>';
  if(!reg)content+=Evidence.expanded(g.list);
@@ -664,6 +667,7 @@ function openAd(a,group,pan,keepView=false){
  closeDot();shownAd=a;backGroup=group;
  let part='<h1>'+esc(a.name)+'</h1><p class="subtitle">'+esc([asType(a),a.area?size(a):null].filter(Boolean).join(' · '))+'</p>';
  part+='<div class="headline"><span class="price">'+esc(showsPrice(a))+'</span>'+(usable(a)?'<span class="muted">'+(a.pricing==='from rate'?'Calculated total':'Asking price')+'</span>':'')+'</div>';
+ part+=buyerCheck(a.pricing==='from rate'?'This estimate may exclude other charges. Confirm the total with the seller.':'Confirm the current price, area and availability with the seller.');
  if(a.pricing==='conflict'&&a.note?.includes('review range'))part+='<p class="note">The source advertises '+esc(price(a.asking))+'. Its rate per square foot looks unusual. Excluded from comparisons.</p>';
  else if(a.pricing==='conflict')part+='<p class="note">'+(a.alternate?esc(price(a.asking)+' and '+price(a.alternate)+' both appear for this ad. '):'The area or price is inconsistent. ')+'Excluded from price comparisons.</p>';
  if(stale(a)&&a.state==='unconfirmed')part+='<p class="note">Last observed more than 30 days ago. Current availability is unknown.</p>';

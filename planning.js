@@ -561,7 +561,8 @@ const Plan=(()=>{
     .sort((a,b)=>Math.hypot(a.pt[0]-point[0],a.pt[1]-point[1])-Math.hypot(b.pt[0]-point[0],b.pt[1]-point[1]))[0];
    if(hit){point=hit.pt;picked=hit.ctx;ll=toPoint(...point)}
   }
-  sheet(modes[k],'<h1>'+(k==='gba'?'Road proposals here':k==='roads'?'RMP road plan':k==='widen'?'Widening records':'Land use at this point')+'</h1><p class="subtitle">'+ll.map(v=>v.toFixed(5)).join(', ')+'</p><div id="planPoint">'+note(waiting(k))+'</div>');
+  const caution=(k==='bda'||k==='diff')?'Verify zoning and permitted use against the survey number with the planning authority.':'A nearby road line cannot confirm land acquisition or how much of a plot is affected.';
+  sheet(modes[k],'<h1>'+(k==='gba'?'Road proposals here':k==='roads'?'RMP road plan':k==='widen'?'Widening records':'Land use at this point')+'</h1><p class="subtitle">'+ll.map(v=>v.toFixed(5)).join(', ')+'</p>'+buyerCheck(caution)+'<div id="planPoint">'+note(waiting(k))+'</div>');
   const el=$('planPoint');
   if(record)map.setView(ll,15.2,{animate:false});
   markPoint(ll,picked);paintPins();
