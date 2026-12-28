@@ -1,0 +1,278 @@
+/* Pricing, land and saved comparisons use the same controls as the map. */
+#areaTool{position:relative}
+#areaTool svg{width:23px;height:23px}
+#zoneCount{position:absolute;right:-4px;top:-4px;line-height:20px;min-width:20px;border-radius:25px;background:#1e5359;color:white;font-size:.8rem;box-shadow:0 0 0 2px white}
+.zoneLetter{pointer-events:none}
+.zoneLetter b,.zoneCode{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:9px;color:white;font:bold .86rem Inter,Arial,sans-serif;flex:none}
+.zoneLetter b{box-shadow:0 0 0 2px white,0 2px 10px #25445155}
+#preview{width:min(302px,calc(100vw - 24px));max-width:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#preview>strong{line-height:1.32;text-wrap:balance}
+#preview .previewRate{font-size:1.35rem;margin-bottom:4px}
+#preview .previewRate em{font-size:.83rem}
+#preview .contextFact{margin-top:8px;padding-top:8px}
+#preview .contextFact span{overflow-wrap:anywhere}
+.sampleLine,.studyHead,.middleRange,.adTrust>div,.twins>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.sampleLine{margin-top:10px;color:var(--sub);font-weight:520;font-size:.81rem}
+.qualityTag{font-size:.79rem;color:#305b5f;background:#e5f1ed;font-weight:610;padding:4px 7px;border-radius:7px}
+.qualityTag.qLimited{background:#f5eae0;color:#835839}
+.qualityTag.qMixed{background:#f3eddb;color:#725c2c}
+.qualityTag.qStrong{background:#dbece2;color:#245f44}
+.rateSpread{margin-top:10px}
+.sparkBars{display:flex;align-items:flex-end;position:relative;gap:3px;height:33px;border-bottom:1px solid #c7d4d5;padding:3px 0 0}
+.sparkBars i{flex:1;background:var(--tint);border-radius:3px 3px 0 0}
+.sparkBars b{position:absolute;height:100%;width:2px;background:var(--ink);top:0;box-shadow:0 0 0 1px #fff9}
+.sparkBars b:before{content:"";position:absolute;left:-2px;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.middleRange{margin:5px 0 8px;font-size:.84rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.middleRange b{color:var(--ink);font-weight:640}
+.rateRows>div,.rateHead{display:grid;align-items:baseline;gap:7px;grid-template-columns:minmax(0,1fr) 36px 82px;font-size:.88rem;padding:2px 0;text-align:right;font-variant-numeric:tabular-nums}
+.rateRows span,.rateHead span:first-child{text-align:left;text-transform:capitalize;overflow-wrap:anywhere}
+.rateRows small,.rateHead{color:var(--sub);font-size:.82rem}
+.rateRows b{font-weight:625}
+.rateHead{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+.rateRows>div:nth-child(n+2){border-top:1px solid #e7eeec}
+#preview .rateRows>div{grid-template-columns:minmax(0,1fr) 36px 66px;line-height:1.3}
+#preview .rateRows>div:first-child{margin-top:5px}
+#preview .sampleLine span:last-child{white-space:nowrap;letter-spacing:-.015em}
+#detail .priceStudy{border-radius:16px;background:#f4f8f6;padding:14px;margin:14px 0 12px}
+#detail .priceStudy details,#detail .zoneCard details,#detail .twins{border:0;margin:8px 0 0;padding:0}
+#detail .priceStudy summary,#detail .zoneCard summary,#detail .twins summary{font-size:.865rem;color:var(--active);padding:6px 0;cursor:pointer}
+#detail .priceStudy .small{font-size:.85rem;line-height:1.45;margin-top:5px}
+.studyHead>b{font-size:1.35rem;color:#1f474e;letter-spacing:-.03em}
+.studyHead>b small{font-size:.9rem;margin-left:2px;letter-spacing:-.01em}
+.studyHead{margin-bottom:5px}
+#detail .priceStudy .sparkBars{height:48px}
+#detail .adTrust,#detail .twins{padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-top:12px}
+.adTrust>div>span,.adTrust p,#detail .twins small{font-size:.865rem;color:var(--sub);line-height:1.45}
+.adTrust>div>b,.twins a{font-size:.94rem}
+.adTrust p{margin:5px 0}
+#detail .fixActions{justify-content:flex-start;gap:16px}
+.fixActions button,.seeZones,.saveBoundary,.compareCTAs button{font-size:.91rem;font-weight:615;color:var(--active);min-height:37px;gap:6px}
+.fixActions svg,.seeZones svg,.saveBoundary svg,.compareCTAs svg{width:18px;height:18px}
+#detail .twins>div{border-top:1px solid var(--line);padding-top:7px;margin-top:7px}
+.saveBoundary{margin-top:9px;background:#e5efed;padding:8px 14px;border-radius:24px}
+.measure{display:flex;flex-direction:column;gap:5px;margin-top:14px;font-size:.91rem;font-weight:590}
+.measure select{appearance:none;background:#f6f8f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23385359' stroke-width='2'%3E%3Cpath d='M4 7l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;border:1px solid #d5dfdf;border-radius:10px;padding:10px 32px 10px 12px;font-weight:450;font-size:1rem;width:100%}
+#filters{max-height:calc(100dvh - var(--top) - var(--h) - 26px)}
+#filters .checks label{font-size:.9rem}
+#filters .actions{position:sticky;bottom:-20px;background:#fff;box-shadow:0 -8px 10px white;padding:9px 0}
+#heatCount:empty{display:none}
+.heatScale,.useKey{display:inline-block;width:92px;height:11px;border-radius:20px;background:linear-gradient(90deg,#a9cb9f,#83b99a,#58a3a0,#387984,#345574,#292f51)}
+.heatKey{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:.9rem;font-weight:600}
+.heatKey i{flex:1}
+.useKey{width:60px;background:linear-gradient(90deg,#e6c690 20%,#b3c884 20% 40%,#d98d77 40% 60%,#a08ab9 60% 80%,#71acd0 80%)}
+.landKey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 8px;margin:15px 0;border-block:1px solid var(--line);padding:15px 0}
+.landChip{display:inline-flex;align-items:center;gap:7px;font-size:.88rem;font-weight:520}
+.landChip i{flex:none;width:14px;height:14px;border-radius:4px;background:var(--land);border:1px solid #263f421c}
+.pointUses,.landLinks{margin:9px 0;display:flex;flex-wrap:wrap;gap:7px}
+.pointUses .landChip{padding:5px 8px;border:1px solid #d9e2e1;border-radius:7px}
+.landLinks{font-size:.91rem;flex-direction:column;align-items:flex-start}
+.sampleUse{margin:14px 0;font-size:.9rem}
+.sampleUse>div{display:flex;justify-content:space-between;margin:5px 0}
+.sampleUse .useBar{height:12px;border-radius:12px;overflow:hidden;margin:10px 0}
+#stage[data-tool] :is(#tools,#areaTool,#layers,#locationTool,#legend,#unplaced){display:none}
+#stage:is([data-tool="draw"],[data-tool="correct"]) .pinWrap{opacity:.36}
+#stage:is([data-tool="draw"],[data-tool="correct"]) .bubble{pointer-events:none}
+#stage:is([data-tool="draw"],[data-tool="correct"]) #map{cursor:crosshair}
+#workStrip{position:absolute;top:var(--top);left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);width:max-content;z-index:19;padding:12px 16px 12px 20px;border-radius:21px;background:white;box-shadow:var(--shade);display:flex;align-items:center;gap:24px}
+#workStrip b{font-size:1rem}
+#workStrip span{display:block;font-size:.89rem;color:var(--sub)}
+#workStrip section,.compareCTAs{display:flex;gap:8px;align-items:center}
+#workStrip button,.compareCTAs button{min-height:40px;padding:7px 13px;border-radius:22px;font-size:.9rem;font-weight:600;white-space:nowrap}
+#workStrip button:not(.solid),.compareCTAs button:not(.solid){color:#204b51;background:#e7f0ed}
+#workStrip .solid,.compareCTAs .solid{background:var(--active);color:white}
+#workStrip button[disabled]{opacity:.48}
+#workStrip svg{width:16px;height:16px}
+.compareCTAs{margin:14px 0}
+.compareCTAs button{flex:1}
+.drawHint{background:radial-gradient(#c3d3cf 1px,transparent 1px) 0 0 / 14px 14px,#f1f6f3;padding:20px 21px;border-radius:16px;margin:13px 0}
+.drawHint>svg{display:block;width:49px;height:49px;color:var(--active);fill:#d0e6df;stroke-width:1.1;margin-bottom:12px}
+.drawHint p{font-size:.92rem;color:#38535b;margin-top:5px}
+.zoneKey{display:grid;gap:3px;margin:12px 0}
+.zoneKey button{width:100%;justify-content:flex-start;text-align:left;min-height:37px;gap:10px;font-size:.93rem;font-weight:575}
+.zoneKey span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zoneKey svg{width:17px;height:17px;color:var(--sub)}
+.comparison{width:100%;border-spacing:0;font-size:.88rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.comparison td,.comparison th{text-align:right;border-bottom:1px solid #e2e8e6;padding:7px 3px;letter-spacing:-.025em}
+.comparison th{font-weight:500}
+.comparison th:first-child{text-align:left;color:var(--sub)}
+.comparison tbody tr:first-child td{font-weight:700;color:#215960}
+.comparison thead{background:#f1f6f3}
+.seeZones{padding:5px 0;min-height:40px}
+#detail .zoneCard{margin:12px 0;padding:14px;border:1px solid #d9e3e0;border-radius:15px}
+.zoneName{display:flex;align-items:center;gap:9px}
+.zoneName>input{flex:1;min-width:0;padding:3px 0;font-weight:600;border-bottom:1px dashed #b8ccca;overflow:hidden;text-overflow:ellipsis}
+.zoneName>button{width:32px;height:32px;border-radius:50%;background:#f1f4f2}
+.zoneName svg{width:17px}
+@media(max-width:760px){
+ #workStrip{width:min(calc(100% - 24px),430px);flex-wrap:wrap;padding:12px;gap:8px 12px;justify-content:space-between;border-radius:17px}
+ #workStrip section{justify-content:space-between;flex:1}
+ #workStrip button{padding-inline:11px}
+ #preview{padding:12px 14px}
+ #preview .rateSpread{margin-top:8px}
+ #preview .sparkBars{height:23px}
+ .heatScale{width:62px}
+ .compareCTAs button{padding-inline:9px}
+ #detail .comparison td,#detail .comparison th{padding-inline:2px}
+ #layers{max-width:calc(100vw - 197px)}
+ #layerMenu .option small{font-size:.855rem}
+ #legend .useKey{width:46px}
+ #heatCount:not(:empty)~i{display:none}
+}
+@media(max-width:375px){
+ .comparison{font-size:.82rem}
+ #detail .scroll{padding-inline:15px}
+ #detail .zoneCard{padding:10px}
+ #workStrip section{gap:4px}
+ #workStrip button{padding-inline:8px}
+ #preview .sampleLine{font-size:.775rem}
+ #layers{padding:0 9px;gap:5px}
+ .compareCTAs button{gap:5px;font-size:.865rem}
+}
+@media(hover:hover){.zoneKey button:hover,.seeZones:hover,.fixActions button:hover{color:#10755b}.compareCTAs button:hover,.saveBoundary:hover,#workStrip button:hover{filter:brightness(.94)}}
+
+
+#preview.touchPreview .openPreview{position:sticky;bottom:0;box-shadow:0 5px 0 4px white}
+#preview .sparkBars{width:100%}
+#preview .sampleLine{row-gap:5px}
+#preview .rateRows small{text-align:right}
+#detail .vicinity{margin-top:8px}
+#detail .vicinity summary{color:var(--active);font-weight:610;font-size:.9rem}
+#detail .vicinity .sampleUse{padding:9px 0 0}
+#detail .vicinity .useBar{height:9px}
+#detail .studyHead b small{font-weight:520}
+#detail .priceStudy details[open] .rateRows{padding-top:4px}
+#workStrip:focus-within{box-shadow:0 3px 15px #26474c28}
+@media(max-width:760px){
+ #preview .previewRate{font-size:1.2rem}
+ #preview .rateRows>div{font-size:.85rem;padding:2px 0}
+ #preview .rateSpread{margin-top:6px}
+ #preview .sampleLine{margin-top:6px}
+ #preview .middleRange{margin:4px 0 3px}
+ #preview .sparkBars{height:22px}
+ #preview.touchPreview .openPreview{padding-block:8px;margin-top:8px}
+ #preview.tight .rateRows{display:grid;grid-template-columns:1fr 1fr;gap:1px 9px}
+ #preview.tight .rateRows>div{display:flex;justify-content:space-between;gap:3px;flex-wrap:wrap;font-size:.805rem;margin:0}
+ #preview.tight .rateRows small{display:none}
+ #preview.tight .rateRows span{font-size:.775rem}
+ #preview.tight .rateRows b{font-size:.79rem}
+ #preview.tight .rateRows>div:nth-child(2){border-top:0}
+ #preview.tight .contextFact{margin-top:4px;padding-top:6px}
+ #preview.tight .contextFact span{display:-webkit-box;-webkit-line-clamp:2;overflow:hidden;-webkit-box-orient:vertical}
+ #preview.tight .sparkBars{height:14px}
+ #preview.tight>span{font-size:.84rem}
+}
+
+/* Planning tools stay with the layer key and the existing property sheet. */
+#legend .planLegend{display:flex;align-items:center;max-width:100%;white-space:nowrap}
+#legend .planLegend button{padding-inline:13px;min-width:0}
+#legend .planLegend button+button{position:relative;color:#245963;padding-left:14px}
+#legend .planLegend button+button:before{content:"";position:absolute;inset:10px auto 10px 0;width:1px;background:#d3dfdf}
+.planLegend i{display:block;flex-shrink:0;width:28px;height:13px;border-radius:4px}
+.swatch-bda{background:linear-gradient(90deg,#ebc47a 33%,#85b2cf 33% 67%,#76bc9b 67%)}
+.swatch-diff{background:linear-gradient(90deg,#b45e43 48%,#fff 48% 52%,#77a99b 52%)}
+#legend i.swatch-roads{border-radius:0;height:0;border-top:3px solid #755787;width:21px}
+#legend i.swatch-widen{width:21px;border-radius:0;height:0;border-top:3px dashed #ad612b}
+#legend .planLegend span{padding:0;overflow:hidden;text-overflow:ellipsis}
+#detail .planNote{margin-top:10px;line-height:1.55}
+#detail .planBox{background:#f1f4f3;border-radius:13px;padding:13px 14px;margin:13px 0}
+#detail .planBox>b{display:block;font-size:1rem;font-weight:655;line-height:1.28}
+#detail .planBox>p{font-size:.9rem;margin:6px 0 0}
+#detail .result1{background:#e4f1ec}
+#detail .result1>b{color:#206352}
+#detail .result2{background:#faf0e9}
+#detail .result2>b{color:#924628}
+#detail .roadBox{background:#f0edf5;color:#513d62}
+#detail .planBox>div{display:flex;align-items:baseline;justify-content:space-between;gap:7px;margin-top:10px;font-size:.875rem}
+#detail .planBox>div>span:first-child{white-space:nowrap;color:var(--sub)}
+#detail .planBox>div>span:last-child,#detail .planBox>div>strong{text-align:right;font-weight:580;overflow-wrap:anywhere}
+#detail .planBox .pointUses{margin:0;justify-content:end}
+#detail .planBox .landChip{align-self:center}
+.planIntro{margin:10px 0 0}
+.diffKey{display:grid;gap:10px;margin:16px 0 14px}
+.roadSample{font-size:.9rem;display:flex;align-items:center;gap:10px}
+.roadSample i{width:32px;border-top:1px solid}
+.planJump,.planRefs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.planRefs a,.planNote a{color:#245e67;font-size:.89rem;font-weight:565}
+.planJump button,.findRoad{display:flex;gap:6px;background:#e7f1ee;color:#22565c;font-size:.878rem;font-weight:610;padding:8px 12px;border-radius:24px;min-height:39px}
+.planJump svg,.findRoad svg{width:17px;height:17px}
+.findRoad{margin-top:12px}
+#detail .planFold{border-top:1px solid #dfe6e5;margin:8px 0 0;padding:0}
+#detail .planFold summary{cursor:pointer;line-height:1.4;color:#245760;font-size:.93rem;font-weight:590;padding:10px 0 5px}
+#detail .planFold .planBox{margin-top:7px}
+#detail .planRecord{border:1px solid #d7e1e0;padding:14px;border-radius:15px;margin:13px 0}
+.planRecord h3{font-weight:630;font-size:1.04rem;line-height:1.3;letter-spacing:-.015em;margin:7px 0 4px}
+#detail .planRecord .planRefs{margin:10px 0 0;line-height:1.4}
+#detail .planRecord .copy{font-size:.887rem}
+.planTag{font-size:.825rem;color:var(--inkRoad);font-weight:620;display:flex;gap:7px;align-items:center}
+.planTag:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.roadFigures{display:flex;gap:22px;margin:12px 0}
+.roadFigures>div{display:grid;gap:4px}
+.roadFigures span{font-size:.835rem;color:var(--sub)}
+.roadFigures b{font-size:1.13rem;font-weight:635}
+.planFilter{position:sticky;z-index:1;top:-5px;background:white;display:flex;gap:6px;padding:12px 0 8px}
+.planFilter input,.planFilter select{min-width:0;border-radius:12px;background:#f2f5f4;border:1px solid #d8e1e0;font-size:.87rem;padding:10px 8px;color:var(--ink)}
+.planFilter input{flex:1}
+.planFilter select{max-width:41%}
+@media(max-width:760px){
+ #legend .planLegend button{padding-inline:10px;gap:6px}
+ #legend .planLegend button+button{padding-inline:10px}
+ #legend .planLegend i{width:19px}
+}
+@media(max-width:360px){
+ #legend .planLegend button{padding-inline:7px}
+ #legend .planLegend i{display:none}
+}
+@media(hover:hover){.planJump button:hover,.findRoad:hover{background:#d8eae4}}
+
+.selectedWidth{display:grid;place-items:center;font:650 13px/1 Inter,Arial,sans-serif;color:white;border:2px solid white;border-radius:9px;box-shadow:0 1px 5px #21344155;pointer-events:none}
+.selectedWidth.rmpWidth{background:#553d69}
+.selectedWidth.widenWidth{background:#235960}
+
+/* Paired GBA and BDA evidence shares the map's existing detail panel. */
+#legend i.swatch-gba{height:12px;width:26px;background:linear-gradient(140deg,transparent 30%,#18736b 31% 44%,transparent 45% 63%,#894d78 64% 79%,transparent 80%)}
+#legend .gbaBaseline[aria-pressed=true]{background:#e3efeb}
+#legend .gbaBaseline[aria-pressed=false]{color:#53666e;text-decoration:line-through}
+#detail .gbaAlert{display:flex;text-align:left;align-items:center;gap:12px;width:100%;border:1px solid #e4c8b7;background:#fbf2ec;border-radius:14px;padding:12px 14px;color:#743d2d;margin:14px 0}
+.gbaAlert>svg{height:23px;width:23px;flex:none}
+.gbaAlert>span{display:grid;gap:3px;font-size:.9rem}
+.gbaAlert small{font-size:.8125rem;text-decoration:underline;text-underline-offset:3px}
+.gbaGuide{display:grid;gap:12px;margin:20px 0}
+#detail .gbaSample{border:0;text-align:center;color:#fff;background:#9d4b2d;border-radius:6px;font-style:normal;font-weight:700}
+#detail .gbaPair{margin:13px 0 8px;background:white;border:1px solid #dbe5e1;border-radius:12px;overflow:hidden}
+#detail .gbaPair>div{background-image:url(/bengaluru-map/plan/gba-widths.webp);aspect-ratio:3/1;position:relative;background-repeat:no-repeat}
+#detail .gbaPair>div:after{content:"";position:absolute;inset:0 auto 0 50%;border-left:2px solid #fff}
+#detail .gbaPair figcaption{display:grid;grid-template-columns:1fr 1fr;font-size:.8125rem;font-weight:620;line-height:1.4;text-align:center;gap:4px;padding:8px 2px;color:#405956}
+
+.selectedWidth.largerWidth{background:#9d4b2d}
+.selectedWidth.gbaWidth{background:#285e64}
+
+/* BMTC symbols sit below property prices and share the map's label spacing. */
+.busWrap{pointer-events:none;background:none;border:none}
+.busPin{position:absolute;inset:-16px auto auto -16px;width:32px;height:32px;pointer-events:auto;border-radius:50%;color:white}
+.busPin svg,.busKey .busSwitch svg{box-sizing:border-box;width:23px;height:23px;padding:2px;stroke-width:2;border-radius:7px;color:white;background:#386984;border:1.8px solid white;box-shadow:0 1px 3px #22394f40}
+.busCompact .busPin svg{width:18px;height:18px;padding:1px;border-radius:6px;stroke-width:2.3}
+.busSelected{z-index:3500!important}
+.busSelected .busPin svg,.busPin:hover svg,.busPin:focus-visible svg{width:27px;height:27px;background:#174763;border-radius:9px;box-shadow:0 1px 6px #16324f51}
+.busPin span{position:absolute;top:32px;left:50%;transform:translateX(-50%);width:max-content;max-width:138px;text-align:center;font:bold 12px/1.22 Inter,Arial,sans-serif;color:#274f6a;text-shadow:0 0 1px white,0 0 3px white,0 0 4px white,1px 1px white,-1px -1px white;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#legend .busSwitch[aria-pressed=true]{background:#e5eff4;color:#225372}
+#legend .busSwitch[aria-pressed=false] svg{background:#71818b}
+#legend .busSwitch[aria-pressed=false]{color:#556773;text-decoration:line-through}
+#legend .busSwitch svg{color:white;width:20px;height:20px;padding:2px;border:0;box-shadow:none;border-radius:6px}
+.busRow{display:flex;width:100%;text-align:left;min-width:0;gap:11px;padding:12px 0;align-items:center}
+.busRow+.busRow{border-top:1px solid var(--line)}
+.busRow .rowIco{width:36px;height:36px;color:#265678;background:#e5eff5}
+.busRow .rowText b,.busRow .rowText small{white-space:normal;overflow-wrap:anywhere}
+.busRow .rowText b{font-size:.95rem;font-weight:630}
+.busRow>svg{color:#315f7d;width:17px;height:17px;transform:rotate(-90deg)}
+.busRow:hover .rowText b{color:#245b7d;text-decoration:underline}
+.busAccess{margin:15px 0;padding:13px 14px;background:#f2f7fa;border-radius:15px}
+.busAccess>div{display:flex;color:#294f69;font-size:.9rem;justify-content:space-between;gap:8px}
+.busAccess>p{padding-top:9px;border-top:1px solid #d7e3ea;color:#446172;font-size:.875rem}
+.busAccess .rowText small+small{color:#295b7d;font-weight:590}
+.busKannada{color:var(--sub);font-size:1rem;margin-top:8px}
+.busDirection{margin:14px 0 2px;display:flex;align-items:center;gap:8px;font-weight:580;font-size:.925rem;color:#315f7d}
+.busRoutes{display:flex;gap:7px;flex-wrap:wrap;padding-block:3px 8px}
+.busRoutes span{font-size:.88rem;font-weight:590;line-height:1.35;padding:6px 10px;border-radius:9px;background:#eaf1f5;color:#244c67;overflow-wrap:anywhere}
+#detail details .busRoutes{padding-top:12px;max-height:15rem;overflow:auto;overscroll-behavior:contain}
+#detail .busSource{font-size:.875rem}
+@media(max-width:370px){#legend .busKey button{gap:5px;padding-inline:9px}#legend .busKey button:first-child svg{display:none}}
