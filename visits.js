@@ -1,7 +1,7 @@
 // A public GA4 web stream ID is the only configuration value. Empty disables analytics.
 (() => {
   'use strict';
-  const measurementId = '';
+  const measurementId = 'G-D2G4PEH3QP';
   if (!/^G-[A-Z0-9]{6,18}$/.test(measurementId)) return;
   const base = new URL('./', document.currentScript.src);
   if (base.origin !== location.origin || base.hostname !== 'pramodhkp.github.io') return;
